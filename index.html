@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresh Food To Go</title>
+
+  <!-- 字体（Bitter）和 Font Awesome 图标，这个和 PDF 一致 -->
+  <link href="https://fonts.googleapis.com/css?family=Bitter:400,400italic,700" rel="stylesheet">
+  <link rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+
+  <!-- 编译后的 CSS（由 scss/styles.scss 编译而来） -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- 老师用的 Vue 1.x CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/1.0.11/vue.js"></script>
+</head>
+<body>
+
+  <div class="main-wrapper">
+
+    <!-- 顶部渐变横幅 -->
+    <header class="hero">
+      <h1>Fresh Food To Go</h1>
+    </header>
+
+    <!-- 菜单区域（Vue 实例挂载点） -->
+    <section id="vue" class="menu">
+      <h2 class="menu__title">Selections</h2>
+
+      <!-- 菜品网格 -->
+      <div class="menu-grid">
+        <!-- 单个菜品卡片 -->
+        <article class="menu-card" v-for="item in items">
+          <div class="menu-card__image-wrapper">
+            <img class="menu-card__image"
+                 v-bind:src="item.image"
+                 v-bind:alt="item.name">
+          </div>
+
+          <h3 class="menu-card__name">{{ item.name }}</h3>
+          <p class="menu-card__desc">{{ item.description }}</p>
+
+          <button class="menu-card__btn"
+                  v-on:click="addToCart(item)">
+            Add to Cart
+          </button>
+        </article>
+      </div>
+
+      <!-- 简单购物车提示 -->
+      <p class="cart-info" v-if="cart.length">
+        <i class="fa fa-shopping-cart"></i>
+        {{ cart.length }} item(s) in cart
+      </p>
+    </section>
+  </div>
+
+  <script>
+    // Vue instance
+    var app = new Vue({
+      el: '#vue',
+
+      data: {
+        items: [
+          {
+            name: 'Spaghetti Aglio e Olio',
+            category: 'Pasta',
+            price: 12.50,
+            image: 'https://upload.wikimedia.org/wikipedia/commons/f/f0/Spaghetti_aglio%2C_olio_e_peperoncino_%2816284859030%29.jpg',
+            description: 'Classic Italian pasta with garlic, chili and olive oil.'
+          },
+          {
+            name: 'Red Crab Salad',
+            category: 'Seafood',
+            price: 18.00,
+            image: 'https://upload.wikimedia.org/wikipedia/commons/6/6a/Jacques_Lameloise%2C_escab%C3%A8che_d%27%C3%A9crevisses_sur_gaspacho_d%27asperge_et_cresson.jpg',
+            description: 'Fresh crab with greens and light dressing.'
+          },
+          {
+            name: 'Breakfast Special',
+            category: 'Breakfast',
+            price: 9.50,
+            image: 'https://upload.wikimedia.org/wikipedia/commons/0/02/Breakfast_at_Irving_Street_Kitchen.jpg',
+            description: 'Hearty breakfast plate with eggs and toast.'
+          },
+          {
+            name: 'Sea Shells Mix',
+            category: 'Seafood',
+            price: 19.50,
+            image: 'https://upload.wikimedia.org/wikipedia/commons/4/4b/Seafood_linguine.jpg',
+            description: 'Seafood linguine for shell lovers.'
+          },
+          {
+            name: 'Ultimate Kebab',
+            category: 'Grill',
+            price: 16.00,
+            image: 'https://upload.wikimedia.org/wikipedia/commons/a/a5/Various_kebab.jpg',
+            description: 'The best from Middle East.'
+          },
+          {
+            name: 'Chicken Steak',
+            category: 'Chicken',
+            price: 14.50,
+            image: 'https://upload.wikimedia.org/wikipedia/commons/d/d9/Chicken_steak_with_pepper_sauce.jpg',
+            description: 'Grilled to perfection.'
+          },
+          {
+            name: 'Filet Mignon',
+            category: 'Beef',
+            price: 29.00,
+            image: 'https://upload.wikimedia.org/wikipedia/commons/1/1a/.Filet_mignon_et_foie_gras_au_muscat_de_Beaumes-de-Venise%2C_Pastis_Bistro%2C_Palo_Alto.jpg',
+            description: 'Juicy steak served with potato and veg.'
+          },
+          {
+            name: 'Bistro Brunch',
+            category: 'Bistro',
+            price: 19.50,
+            image: 'https://upload.wikimedia.org/wikipedia/commons/4/48/Dishes_at_Bistro_C%2C_Hastings_Street%2C_Noosa_Heads%2C_Queensland_02.jpg',
+            description: 'A touch of Australia.'
+          },
+          {
+            name: 'California Crepe',
+            category: 'Dessert',
+            price: 8.25,
+            image: 'https://upload.wikimedia.org/wikipedia/commons/3/32/2011-04-09_17.02.43%2C_Whispers_Cafe_and_Creperie%2C_Belmont%2C_CA_%285982715933%29.jpg',
+            description: 'Stuffed with grilled shrimp.'
+          },
+          {
+            name: 'Top Burger',
+            category: 'Burgers',
+            price: 11.75,
+            image: 'https://upload.wikimedia.org/wikipedia/commons/d/d4/Hamburguesa_de_carne.jpg',
+            description: 'The tallest hamburger from Peru.'
+          },
+          {
+            name: 'Garlic Chicken Pizza',
+            category: 'Pizza',
+            price: 13.90,
+            image: 'https://upload.wikimedia.org/wikipedia/commons/3/33/Round_Table_chicken_%26_garlic_pizza.JPG',
+            description: 'Our specialty pizza.'
+          },
+          {
+            name: 'Wok Away Healthy',
+            category: 'Stir Fry',
+            price: 15.20,
+            image: 'https://upload.wikimedia.org/wikipedia/commons/d/d2/Stir_Fry_Wok_-_Free_For_Commercial_Use_-_FFCU_%2827159057131%29.jpg',
+            description: 'Healthy blend of noodles and veggies.'
+          }
+        ],
+
+        // 简单购物车数组（只做计数用）
+        cart: []
+      },
+
+      methods: {
+        addToCart: function (item) {
+          this.cart.push(item);
+          // 纯粹为了证明事件触发，老师看得出来就行
+          // alert(item.name + ' added to cart.');
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

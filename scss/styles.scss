@@ -1,0 +1,144 @@
+@import url("https://fonts.googleapis.com/css?family=Bitter:400,400italic,700");
+
+/* 颜色变量（和老师 PDF 氛围接近） */
+$white: rgb(255,255,255);
+$black: rgb(0,0,0);
+$shadow: rgba(0,0,0,0.24);
+$hero-start: rgb(22, 34, 42);
+$hero-end:   rgb(58, 96,115);
+
+$max-width: 80em;
+
+/* 全局样式 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Bitter", serif;
+}
+
+body {
+  background: #f5f5f5;
+  color: $black;
+}
+
+/* 最外层容器，控制整体宽度和居中 */
+.main-wrapper {
+  max-width: $max-width;
+  margin: 0 auto;
+  background: $white;
+}
+
+/* 顶部渐变横幅 */
+.hero {
+  background: linear-gradient(90deg, $hero-start, $hero-end);
+  color: $white;
+  padding: 3rem 1rem;
+  text-align: center;
+
+  h1 {
+    font-size: 1.8rem;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* 菜单整体区域 */
+.menu {
+  padding: 2rem 2rem 3rem;
+  text-align: center;
+
+  @media (max-width: 600px) {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+}
+
+.menu__title {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+/* 卡片网格布局：3～4 列，居中对齐 */
+.menu-grid {
+  display: grid;
+  /* 每列宽度直接就是卡片宽度（210px），一共 4 列 */
+  grid-template-columns: repeat(4, 210px);
+  justify-content: center;  // 整个网格在容器中居中
+  column-gap: 0.8rem;       // 水平方向间距
+  row-gap: 0.8rem;          // 竖直方向间距
+  padding: 0;               // 不要额外 padding，把间距留给 gap
+}
+
+/* 单个菜品卡片 */
+.menu-card {
+  width: 210px;       // 固定宽度，和 grid 列宽一致
+  margin: 0;
+  background: $white;
+  border-radius: 4px;
+  
+  overflow: hidden;
+  text-align: center;
+  padding-bottom: 0.5rem;
+
+  // 小屏再做响应式
+  @media (max-width: 900px) {
+    grid-column: span 2; // 例如改成 2 列布局可再调整
+  }
+}
+
+/* 图片区域：固定高度，超出部分隐藏 */
+.menu-card__image-wrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1;     // ← 强制 1:1 正方形
+  overflow: hidden;
+}
+.menu-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;       // ← 自动裁切填满正方形
+  display: block;
+}
+
+
+/* 菜名与描述 */
+.menu-card__name {
+  font-size: 0.95rem;
+  margin: 0.7rem 0 0.25rem;
+}
+
+.menu-card__desc {
+  font-size: 0.7rem;
+  color: #555;
+  padding: 0 0.75rem 0.25rem;
+  min-height: 2.2em;
+}
+
+/* 按钮样式 */
+.menu-card__btn {
+  margin-top: 0.25rem;
+  padding: 0.2rem 0.2rem;
+  font-size: 0.7rem;
+
+  background: transparent;      // ← 无颜色
+  border: 3px solid #000000;       // ← 灰色细边框
+  color: #333;                  // ← 字体颜色深一点
+
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.2s, box-shadow 0.2s;
+
+  &:hover {
+    background: #f0f0f0;        // ← hover 时淡灰底色
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+}
+
+/* 购物车信息 */
+.cart-info {
+  margin-top: 1.5rem;
+  font-size: 0.8rem;
+  color: #444;
+
+  i {
+    margin-right: 0.35rem;
+  }
+}
